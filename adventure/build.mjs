@@ -3,7 +3,8 @@ const here=path.dirname(new URL(import.meta.url).pathname);
 /* الحزم: لكل لعبة ملف HTML وحزمة SCORM 1.2 */
 const PACKS={
  atf:{title:'مغامرة العطف في الفضاء — اللغة العربية الصف الثامن',id:'ATTF-ARABIC8-ATF',mastery:60,html:'adventure.html',zip:'adventure-scorm12.zip',legacyDist:true},
- hamza:{title:'تحدي الهمزة — اللغة العربية الصف السادس',id:'ATTF-ARABIC6-HAMZA',mastery:67,html:'hamza.html',zip:'hamza-scorm12.zip'}
+ hamza:{title:'تحدي الهمزة — اللغة العربية الصف السادس',id:'ATTF-ARABIC6-HAMZA',mastery:67,html:'hamza.html',zip:'hamza-scorm12.zip'},
+ 'hamza-alef':{title:'تحدي همزة الألف — اللغة العربية الصف السادس',id:'ATTF-ARABIC6-HAMZA-ALEF',mastery:67,html:'hamza-alef.html',zip:'hamza-alef-scorm12.zip'}
 };
 const want=process.argv[2]&&process.argv[2]!=='all'?[process.argv[2]]:Object.keys(PACKS);
 const hero='data:image/jpeg;base64,'+fs.readFileSync(path.join(here,'assets/hero.jpg')).toString('base64');

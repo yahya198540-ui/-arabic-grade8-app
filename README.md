@@ -121,6 +121,11 @@ src/
 cd adventure && npm install && npm run build        # اللعبتان
 npm run build:atf      # لعبة الصف الثامن فقط
 npm run build:hamza    # لعبة الصف السادس فقط
+npm run build:hamza-alef  # لعبة «تحدي همزة الألف» (السادس)
 ```
 
 يولّد `adventure/dist/` ويحدّث ملفات `public/` (`adventure.html` و`adventure-scorm12.zip` و`hamza.html` و`hamza-scorm12.zip`). أضف `?q=low` للرابط لتشغيل جودة منخفضة على الأجهزة الضعيفة (تُفعَّل تلقائيًّا على الهواتف، مع خفض دقة العرض تلقائيًّا عند بطء الإطارات).
+
+
+### لعبة «تحدي همزة الألف» (الصف السادس)
+- الملف: `public/hamza-alef.html` — حزمة SCORM: `public/hamza-alef-scorm12.zip` (حدّ النجاح 4 من 6). الأسئلة في `adventure/src/packs/hamza-alef.js`، ومستواها نفس مستوى «تحدي الهمزة».

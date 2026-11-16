@@ -6,7 +6,8 @@
   "scripts": {
     "build": "node build.mjs all",
     "build:atf": "node build.mjs atf",
-    "build:hamza": "node build.mjs hamza"
+    "build:hamza": "node build.mjs hamza",
+    "build:hamza-alef": "node build.mjs hamza-alef"
   },
   "dependencies": {
     "three": "0.160.0"
