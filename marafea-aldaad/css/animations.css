@@ -1,0 +1,25 @@
+/* مؤثرات حركية هادئة */
+@keyframes floaty{0%,100%{transform:translateY(0) rotate(0)}50%{transform:translateY(-28px) rotate(6deg)}}
+@keyframes bump{0%,100%{transform:scale(1)}40%{transform:scale(1.18)}}
+@keyframes pop{from{opacity:0;transform:translateY(14px) scale(.97)}to{opacity:1;transform:none}}
+@keyframes shake{0%,100%{transform:translateX(0)}20%{transform:translateX(-7px)}40%{transform:translateX(6px)}60%{transform:translateX(-4px)}80%{transform:translateX(3px)}}
+@keyframes rock{0%,100%{transform:rotate(-3deg) translateY(0)}50%{transform:rotate(3deg) translateY(-6px)}}
+@keyframes wave{from{transform:translateX(0)}to{transform:translateX(50%)}}
+@keyframes sail{from{right:-10%}to{right:100%}}
+@keyframes pulse{0%{transform:scale(.8);opacity:.9}100%{transform:scale(1.9);opacity:0}}
+@keyframes fall{to{transform:translateY(110vh) rotate(360deg)}}
+@keyframes stampIn{0%{transform:translate(-50%,-50%) scale(2.2) rotate(-25deg);opacity:0}60%{transform:translate(-50%,-50%) scale(.9) rotate(4deg);opacity:1}100%{transform:translate(-50%,-50%) scale(1) rotate(0)}}
+@keyframes shine{0%{background-position:-200% 0}100%{background-position:200% 0}}
+@keyframes fadeIn{from{opacity:0}to{opacity:1}}
+@keyframes sailOut{to{opacity:0;transform:translateX(-60px) scale(.98)}}
+.pop{animation:pop .45s ease both}.shake{animation:shake .45s}
+#app{animation:fadeIn .4s ease}#app.sail-out{animation:sailOut .42s ease forwards}
+.hero-logo.rock{animation:rock 5s ease-in-out infinite}
+.wv.w1{animation:wave 14s linear infinite}.wv.w2{animation:wave 9s linear infinite reverse;opacity:.95}.dhow{animation:sail 38s linear infinite}
+.hero-img-wrap{position:relative}.hero-img-wrap::after{content:"";position:absolute;inset:0;pointer-events:none;background:linear-gradient(110deg,transparent 35%,rgba(255,236,170,.28) 50%,transparent 65%);background-size:200% 100%;animation:shine 7s linear infinite}
+.stamp.fresh{animation:stampIn .9s cubic-bezier(.2,.8,.3,1) both}
+.card.pop{animation:pop .45s ease both}.port-card img{transition:transform .5s}.port-card:hover img{transform:scale(1.06) rotate(-1.5deg)}
+@media (prefers-reduced-motion:reduce){
+  *,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important;scroll-behavior:auto!important}
+  .bg-letters,.dhow,.hero-img-wrap::after{display:none}
+}

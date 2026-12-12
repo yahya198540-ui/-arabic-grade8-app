@@ -1,0 +1,28 @@
+/* التجاوب */
+@media (max-width:980px){
+  .cards-4,.compact{grid-template-columns:repeat(2,1fr)}.cards-3,.ports-grid{grid-template-columns:repeat(2,1fr)}
+  .tb-stats{order:3;width:100%;justify-content:center}.tb-row{flex-wrap:wrap;justify-content:space-between}.tb-brand{order:2;margin-inline:auto}.logo-slot.school{order:4}
+  .tb-row .logo-slot.gov{order:1}.tb-row .logo-slot.school{order:3}.tb-stats{order:5}
+  .hero-panel{margin:-30px 8px 0;padding:16px}
+}
+@media (max-width:700px){
+  body{font-size:16px}main{padding:14px 10px 50px}
+  .cards-2,.cards-3,.cards-4,.ports-grid,.compact,.lesson{grid-template-columns:1fr}
+  .hero-panel{grid-template-columns:1fr;text-align:center;margin:-20px 0 0}.hero-logo{margin:auto;width:130px;height:130px}.meta-chips,.hero-copy .btn-row{justify-content:center}
+  .port-head,.about-card{grid-template-columns:1fr;text-align:center}.port-head img,.about-logo{margin:auto;width:150px;height:150px}
+  .tb-brand b{display:none}.logo-slot img{height:38px}.tb-prog{width:60px}.snd span{display:none}
+  .map-wrap{border-width:2px}.hotspot{font-size:9px;padding:.1em .6em}.map-pop{width:78%}
+  .mem-grid.cols-6{grid-template-columns:repeat(4,1fr)}.mem-grid{gap:8px}
+  .seal-row{grid-template-columns:repeat(3,1fr)}.verse{flex-direction:column;gap:0;text-align:center}
+  .opt{font-size:1.05rem}.q-text{font-size:1.15rem}.tile{min-width:46px;min-height:46px;font-size:1.3rem}
+  .btn-row .btn{flex:1 1 auto}.cert-form{padding:14px}
+  .pp-panel{border-width:2px;border-radius:12px;padding:0 1%}
+  .mm-node{padding:.2em .6em;min-height:38px}
+  .stat b{font-size:1.4rem}
+}
+@media (min-width:1500px){
+  body{font-size:19px}main,.tb-row,.tb-nav{max-width:1400px}.hero-img-wrap{max-height:none}
+}
+@media (orientation:landscape) and (max-height:520px){
+  .topbar{position:static}.wheel-wrap{width:min(60vh,340px)}
+}
