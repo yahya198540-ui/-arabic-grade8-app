@@ -1,9 +1,9 @@
-name: نشر لعبة مغامرة العطف (GitHub Pages)
+name: نشر الموقع (GitHub Pages)
 
 on:
   push:
-    branches: [main]
-    paths: ['adventure/**', '.github/workflows/adventure-pages.yml']
+    branches: [main, claude/arabic-lesson-prep-app-hyplf7]
+    paths: ['adventure/**', 'maghamarat/**', '.github/workflows/adventure-pages.yml']
   workflow_dispatch:
 
 permissions:
@@ -33,11 +33,16 @@ jobs:
         run: |
           npm ci
           npm run build
-      - name: تجهيز الموقع
+      - name: تجهيز الموقع (مغامرات الضاد في الجذر، ومغامرة العطف في /adventure/)
         run: |
           mkdir _site
-          cp adventure/dist/index.html _site/index.html
-          cp adventure/dist/adventure-scorm12.zip _site/
+          cp -r maghamarat/. _site/
+          rm -f _site/README.md
+          touch _site/.nojekyll
+          mkdir _site/adventure
+          cp adventure/dist/index.html _site/adventure/index.html
+          cp adventure/dist/adventure-scorm12.zip _site/adventure/
+          test -f _site/index.html
       - uses: actions/configure-pages@v5
       - uses: actions/upload-pages-artifact@v3
         with:

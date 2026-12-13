@@ -1,0 +1,174 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#2f9bff">
+<meta name="description" content="مَغَامَرَاتُ الضَّادِ: ألعاب لغوية تفاعلية لطلبة الحلقة الأولى بمناسبة اليوم العالمي للغة العربية 18 ديسمبر 2026م">
+<title>مَغَامَرَاتُ الضَّادِ — ألعاب لغوية تفاعلية</title>
+<meta name="claude:search" content="Interactive Arabic language games for children in grades 1 to 4: pop letter balloons, arrange wooden letter blocks into words, and complete missing letters. Colorful 3D cartoon look with Omani characters, letter-confetti explosions, badges and a printable certificate. Made for International Arabic Language Day (Maghamarat Al-Dad).">
+<link rel="icon" type="image/webp" href="img/icon-blocks.webp">
+<link rel="preload" as="image" href="img/bg.jpg">
+<link rel="stylesheet" href="css/fonts.css">
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body class="no-grade">
+<div class="bg" aria-hidden="true"></div>
+
+<div id="app">
+
+  <!-- ===================== الواجهة الرئيسية ===================== -->
+  <section id="home" class="screen active" aria-label="الصفحة الرئيسية">
+    <div class="home-wrap">
+      <header class="topbar">
+        <div class="stats">
+          <div class="chip" id="chipPoints" title="النقاط">🏆 <b id="homePoints">0</b><span class="hide-sm">نقطة</span></div>
+          <div class="chip" id="chipStars" title="النجوم">⭐ <b id="homeStars">0</b></div>
+          <div class="badges" id="homeBadges" aria-label="الأوسمة"></div>
+        </div>
+        <div class="tools">
+          <button class="roundbtn" id="btnSound" aria-label="تشغيل أو إيقاف الصوت" title="الصوت">🔊</button>
+          <button class="roundbtn" id="btnMotion" aria-label="تقليل المؤثرات الحركية" title="تقليل الحركة">✨</button>
+        </div>
+      </header>
+
+      <div class="hero">
+        <img class="char boy" src="img/boy.webp" alt="طالب عُماني يرتدي الدشداشة والكُمّة" width="485" height="720">
+        <div class="hero-center">
+          <h1 style="margin:0;font-size:0">مَغَامَرَاتُ الضَّادِ</h1>
+          <img class="logo" src="img/logo.webp" alt="شعار مَغَامَرَاتُ الضَّادِ" width="900" height="658">
+          <div class="occasion"><span>بمناسبة اليوم العالمي للغة العربية</span><b>18 ديسمبر 2026م</b></div>
+          <p class="theme-line">اللغة العربية والتنوع الثقافي — الاحتفاء بالحوار والتفاهم</p>
+          <p class="tagline">«هَيَّا نَنْطَلِقُ فِي مُغَامَرَةٍ مُمْتِعَةٍ مَعَ الحُرُوفِ وَالكَلِمَاتِ!»</p>
+        </div>
+        <img class="char girl" src="img/girl.webp" alt="طالبة عُمانية بالزي المدرسي العنابي والأبيض" width="308" height="720">
+      </div>
+
+      <div class="start-panel card3d">
+        <label class="name-field">
+          <span>اسمك (اختياري)</span>
+          <input id="nameInput" type="text" maxlength="30" placeholder="اكتب اسمك هنا" autocomplete="off" enterkeyhint="done">
+        </label>
+        <div class="grades-box">
+          <span>اختر صفك:</span>
+          <div class="grades" id="grades" role="radiogroup" aria-label="اختر الصف"></div>
+        </div>
+      </div>
+
+      <div class="games" id="games"></div>
+
+      <div class="actions">
+        <button class="btn3d gold lg" id="btnCert">🎓 شهادتي</button>
+        <button class="btn3d sm orange" id="btnReset">↺ ابدأ من جديد</button>
+      </div>
+
+      <section class="theme-sec card3d" aria-label="موضوع الاحتفاء باليوم العالمي للغة العربية">
+        <img src="img/theme-unesco.jpg" alt="موضوع الاحتفاء باليوم العالمي للغة العربية: اللغة العربية والتنوع الثقافي — الاحتفاء بالحوار والتفاهم" width="1320" height="695" loading="lazy">
+      </section>
+      <p class="foot">تُحفظ نقاطك في هذا المتصفح فقط، ولا تُرسل أي بيانات إلى أي خادم.</p>
+    </div>
+  </section>
+
+  <!-- ===================== شاشة اللعب ===================== -->
+  <section id="game" class="screen" aria-label="شاشة اللعب">
+    <div class="gamebar">
+      <button class="btn3d sm" id="gHome" aria-label="الرئيسية">🏠 <span class="hide-sm">الرئيسية</span></button>
+      <div class="gtitle"><img id="gIcon" alt=""><div><span class="t" id="gName"></span><small id="gGrade"></small></div></div>
+      <div class="gstats">
+        <div class="timer" id="gTimer" aria-live="off">
+          <svg viewBox="0 0 60 60"><circle class="ring-bg" cx="30" cy="30" r="25"/><circle class="ring" id="gRing" cx="30" cy="30" r="25" stroke-dasharray="157.08" stroke-dashoffset="0"/></svg>
+          <b id="gTime">60</b>
+        </div>
+        <div class="chip" id="gChipStars">⭐ <b id="gStars">0</b></div>
+        <div class="chip" id="gChipPoints"><b id="gPoints">0</b></div>
+        <button class="roundbtn" id="gSound" aria-label="الصوت">🔊</button>
+      </div>
+    </div>
+    <div class="progress" id="gProg" aria-hidden="true"></div>
+    <div class="prompt card3d">
+      <button class="roundbtn" id="gSpeak" aria-label="اسمع السؤال" title="اسمع السؤال">🔈</button>
+      <div class="ptext" id="gPrompt" aria-live="polite"></div>
+    </div>
+    <div class="stage" id="stage"></div>
+  </section>
+</div>
+
+<!-- رسائل وتأثيرات -->
+<div class="msg" id="msg" role="status" aria-live="polite"></div>
+<div class="badgepop" id="badgePop" role="status"></div>
+<div class="toast" id="toast" role="status"></div>
+<canvas id="fx" aria-hidden="true"></canvas>
+
+<!-- بدء لعبة البالونات -->
+<div class="modal" id="mStart" role="dialog" aria-modal="true" aria-labelledby="mStartT">
+  <div class="dlg card3d">
+    <img class="top" id="mStartImg" alt="">
+    <h2 id="mStartT">فرقعة البالونات</h2>
+    <p id="mStartP">اختر طريقة اللعب:</p>
+    <div class="row col">
+      <button class="btn3d green lg" id="mStartTimed">⏱️ جولة 60 ثانية</button>
+      <button class="btn3d purple lg" id="mStartFree">🌱 وضع التدريب (بدون وقت)</button>
+      <button class="btn3d sm orange" id="mStartCancel">رجوع</button>
+    </div>
+  </div>
+</div>
+
+<!-- نتيجة الجولة -->
+<div class="modal" id="mResult" role="dialog" aria-modal="true" aria-labelledby="mResT">
+  <div class="dlg card3d">
+    <img class="top" src="img/hero-arch.webp" alt="" style="height:130px">
+    <h2 id="mResT">أحسنت!</h2>
+    <div class="starsrow" id="mResStars" aria-hidden="true"></div>
+    <div class="bigstat"><div><b id="mResPts">0</b>نقطة في الجولة</div><div><b id="mResTotal">0</b>مجموع نقاطك</div></div>
+    <div id="mResBadge"></div>
+    <p id="mResMsg"></p>
+    <div class="row">
+      <button class="btn3d green" id="mResAgain">▶ العب مرة أخرى</button>
+      <button class="btn3d gold" id="mResCert">🎓 شهادتي</button>
+      <button class="btn3d" id="mResHome">🏠 الرئيسية</button>
+    </div>
+  </div>
+</div>
+
+<!-- الشهادة -->
+<div class="modal" id="mCert" role="dialog" aria-modal="true" aria-labelledby="mCertT">
+  <div class="dlg card3d certdlg">
+    <h2 id="mCertT">🎓 شهادتي</h2>
+    <div class="namebox">
+      <label for="certName" style="font-family:var(--font-title);font-weight:800">اسم المشارك:</label>
+      <input id="certName" type="text" maxlength="30" placeholder="اكتب اسمك لتظهر على الشهادة" autocomplete="off">
+    </div>
+    <div class="certwrap"><canvas id="certCanvas" width="1754" height="1240" aria-label="معاينة الشهادة"></canvas></div>
+    <div class="row">
+      <button class="btn3d green" id="certPng">⬇ حفظ كصورة PNG</button>
+      <button class="btn3d purple" id="certPrint">🖨 طباعة / حفظ PDF</button>
+      <button class="btn3d orange" id="certClose">إغلاق</button>
+    </div>
+  </div>
+</div>
+
+<!-- تأكيد البدء من جديد -->
+<div class="modal" id="mReset" role="dialog" aria-modal="true" aria-labelledby="mResetT">
+  <div class="dlg card3d">
+    <h2 id="mResetT">البدء من جديد؟</h2>
+    <p>سيتم مسح النقاط والنجوم والأوسمة من هذا المتصفح.</p>
+    <div class="row">
+      <button class="btn3d pink" id="resetYes">نعم، ابدأ من جديد</button>
+      <button class="btn3d green" id="resetNo">لا، تابع اللعب</button>
+    </div>
+  </div>
+</div>
+
+<div class="printsheet" id="printSheet" aria-hidden="true"><img id="printImg" alt="الشهادة"></div>
+
+<script src="js/data.js"></script>
+<script src="js/store.js"></script>
+<script src="js/audio.js"></script>
+<script src="js/fx.js"></script>
+<script src="js/game-balloons.js"></script>
+<script src="js/game-blocks.js"></script>
+<script src="js/game-maker.js"></script>
+<script src="js/cert.js"></script>
+<script src="js/app.js"></script>
+</body>
+</html>
