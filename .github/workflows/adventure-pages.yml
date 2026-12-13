@@ -2,7 +2,7 @@ name: نشر الموقع (GitHub Pages)
 
 on:
   push:
-    branches: [main]
+    branches: [main, claude/arabic-lesson-prep-app-hyplf7]
     paths: ['adventure/**', 'maghamarat/**', '.github/workflows/adventure-pages.yml']
   workflow_dispatch:
 
