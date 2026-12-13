@@ -3,7 +3,7 @@ name: نشر لعبة مغامرة العطف (GitHub Pages)
 on:
   push:
     branches: [main]
-    paths: ['adventure/**', '.github/workflows/adventure-pages.yml']
+    paths: ['adventure/**', 'maghamarat/**', '.github/workflows/adventure-pages.yml']
   workflow_dispatch:
 
 permissions:
@@ -38,6 +38,8 @@ jobs:
           mkdir _site
           cp adventure/dist/index.html _site/index.html
           cp adventure/dist/adventure-scorm12.zip _site/
+          cp -r maghamarat _site/maghamarat
+          rm -f _site/maghamarat/README.md
       - uses: actions/configure-pages@v5
       - uses: actions/upload-pages-artifact@v3
         with:
