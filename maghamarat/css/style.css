@@ -361,3 +361,12 @@ html.reduce .badgepop.show{animation:none;transform:translate(-50%,0)}
   .printsheet{display:block!important;width:297mm;height:210mm;overflow:hidden}
   .printsheet img{display:block;width:297mm;height:210mm}
 }
+
+/* ===== شعارات الوزارة والمدرسة + بيانات المدرسة ===== */
+.brandbar{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:4px 0 0}
+.brand-logo{height:clamp(62px,12vw,112px);width:auto;max-width:44%;object-fit:contain;background:#fff;border-radius:18px;padding:6px 12px;box-shadow:0 4px 0 rgba(39,48,107,.18),0 8px 14px rgba(39,48,107,.18)}
+.credits{display:flex;flex-wrap:wrap;justify-content:center;gap:10px 28px;padding:14px 18px;margin:14px auto 6px;text-align:center}
+.credits .cr{display:flex;flex-direction:column;gap:2px;min-width:150px}
+.credits .cr span{font-size:.85rem;opacity:.75}
+.credits .cr b{font-size:1.05rem}
+@media (max-width:640px){.credits{gap:10px 16px;padding:12px}.credits .cr{min-width:130px}}
